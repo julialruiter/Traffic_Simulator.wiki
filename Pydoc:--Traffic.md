@@ -52,14 +52,30 @@ Attributes:<br>
 
 <dl><dt><a name="TrafficManager-add_car"><strong>add_car</strong></a>(self, car)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;place&nbsp;car&nbsp;(dictionary&nbsp;<a href="builtins.html#object">object</a>)&nbsp;onto&nbsp;the&nbsp;network's&nbsp;waiting&nbsp;queue.</tt></dd></dl>
 
+<dl><dt><a name="TrafficManager-get_all_paths_A_to_B"><strong>get_all_paths_A_to_B</strong></a>(self, start_edge_ID, end_edge_ID)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;Given&nbsp;a&nbsp;start&nbsp;and&nbsp;end&nbsp;Edge&nbsp;id,&nbsp;return&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;valid&nbsp;paths&nbsp;that&nbsp;do&nbsp;not&nbsp;repeat&nbsp;Edges.</tt></dd></dl>
+
 <dl><dt><a name="TrafficManager-get_node_edges_in_out"><strong>get_node_edges_in_out</strong></a>(self, node_ID)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;lists&nbsp;the&nbsp;IDs&nbsp;of&nbsp;inbound&nbsp;and&nbsp;outbound&nbsp;edges&nbsp;for&nbsp;a&nbsp;particular&nbsp;node.<br>
 This&nbsp;information&nbsp;can&nbsp;also&nbsp;be&nbsp;found&nbsp;via&nbsp;'<a href="#TrafficManager-get_snapshot">get_snapshot</a>()'.</tt></dd></dl>
+
+<dl><dt><a name="TrafficManager-get_path_distance"><strong>get_path_distance</strong></a>(self, path)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;Given&nbsp;the&nbsp;ordered&nbsp;list&nbsp;of&nbsp;Edges&nbsp;as&nbsp;"path",&nbsp;evaluate&nbsp;the&nbsp;total&nbsp;distance&nbsp;it&nbsp;would&nbsp;take&nbsp;to&nbsp;travel.<br>
+This&nbsp;function&nbsp;assumes&nbsp;that&nbsp;the&nbsp;entirety&nbsp;of&nbsp;each&nbsp;Edge&nbsp;is&nbsp;traveled.</tt></dd></dl>
+
+<dl><dt><a name="TrafficManager-get_path_minimum_time"><strong>get_path_minimum_time</strong></a>(self, path)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;Given&nbsp;the&nbsp;ordered&nbsp;list&nbsp;of&nbsp;Edges&nbsp;as&nbsp;"path",&nbsp;evaluate&nbsp;the&nbsp;the&nbsp;minimum&nbsp;time&nbsp;it&nbsp;would&nbsp;take&nbsp;to&nbsp;travel&nbsp;(in&nbsp;ticks)&nbsp;given&nbsp;each&nbsp;Edge's&nbsp;speed&nbsp;limit.<br>
+Minimum&nbsp;time&nbsp;is&nbsp;calculated&nbsp;assuming&nbsp;a&nbsp;car&nbsp;is&nbsp;able&nbsp;to&nbsp;travel&nbsp;the&nbsp;maximum&nbsp;speed&nbsp;per&nbsp;edge&nbsp;unencumbered.<br>
+This&nbsp;function&nbsp;assumes&nbsp;that&nbsp;the&nbsp;entirety&nbsp;of&nbsp;each&nbsp;Edge&nbsp;is&nbsp;traveled&nbsp;and&nbsp;includes&nbsp;any&nbsp;Node-crossing&nbsp;time&nbsp;penalties.<br>
+Note:&nbsp;&nbsp;time&nbsp;cost&nbsp;does&nbsp;NOT&nbsp;include&nbsp;Node-crossing&nbsp;time&nbsp;out&nbsp;of&nbsp;the&nbsp;final&nbsp;edge&nbsp;as&nbsp;the&nbsp;Car&nbsp;is&nbsp;expected&nbsp;to&nbsp;exit&nbsp;the&nbsp;Network&nbsp;before&nbsp;the&nbsp;Edge's&nbsp;end.</tt></dd></dl>
+
+<dl><dt><a name="TrafficManager-get_shortest_path_A_to_B"><strong>get_shortest_path_A_to_B</strong></a>(self, all_paths_list)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;Given&nbsp;all_paths_list&nbsp;(a&nbsp;list&nbsp;of&nbsp;paths&nbsp;from&nbsp;A&nbsp;to&nbsp;B&nbsp;as&nbsp;calculated&nbsp;using&nbsp;self.<a href="#TrafficManager-get_all_paths_A_to_B">get_all_paths_A_to_B</a>()),<br>
+returns&nbsp;the&nbsp;path&nbsp;with&nbsp;the&nbsp;shortest&nbsp;total&nbsp;distance&nbsp;in&nbsp;terms&nbsp;of&nbsp;length.</tt></dd></dl>
 
 <dl><dt><a name="TrafficManager-get_snapshot"><strong>get_snapshot</strong></a>(self)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;outputs&nbsp;list&nbsp;of&nbsp;nodes,&nbsp;edge&nbsp;attributes,&nbsp;car&nbsp;attributes.<br>
 Output&nbsp;is&nbsp;formatted&nbsp;in&nbsp;such&nbsp;a&nbsp;way&nbsp;that&nbsp;it&nbsp;can&nbsp;be&nbsp;used&nbsp;as&nbsp;input&nbsp;for&nbsp;a&nbsp;new&nbsp;simulation.</tt></dd></dl>
 
 <dl><dt><a name="TrafficManager-get_snapshot_deltas"><strong>get_snapshot_deltas</strong></a>(self)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;list&nbsp;of&nbsp;changes&nbsp;from&nbsp;previous&nbsp;state.&nbsp;&nbsp;<br>
 Will&nbsp;be&nbsp;created&nbsp;in&nbsp;future&nbsp;versions.</tt></dd></dl>
+
+<dl><dt><a name="TrafficManager-get_theoretical_fastest_path_A_to_B"><strong>get_theoretical_fastest_path_A_to_B</strong></a>(self, all_paths_list)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;Given&nbsp;all_paths_list&nbsp;(a&nbsp;list&nbsp;of&nbsp;paths&nbsp;from&nbsp;A&nbsp;to&nbsp;B&nbsp;as&nbsp;calculated&nbsp;using&nbsp;self.<a href="#TrafficManager-get_all_paths_A_to_B">get_all_paths_A_to_B</a>()),<br>
+returns&nbsp;the&nbsp;path&nbsp;with&nbsp;the&nbsp;minimum&nbsp;total&nbsp;travel&nbsp;time&nbsp;(assuming&nbsp;no&nbsp;congestion).</tt></dd></dl>
 
 <dl><dt><a name="TrafficManager-get_timestamp"><strong>get_timestamp</strong></a>(self)</dt><dd><tt>API&nbsp;function:&nbsp;&nbsp;returns&nbsp;(sequantial)&nbsp;state&nbsp;number.</tt></dd></dl>
 
